@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F5F7FB] text-slate-800 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-teal-500/20 text-navy-900;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef2f7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card p-5 sm:p-6;
+  }
+
+  .soft-surface {
+    @apply rounded-xl border border-slate-200/70 bg-slate-50/80;
+  }
+
+  .page-wrap {
+    @apply mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8;
+  }
+
+  .bg-dotted {
+    background-image: radial-gradient(rgba(11, 37, 69, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-rail-dark {
+    background-color: #071a33;
+    background-image:
+      radial-gradient(900px 320px at 12% -10%, rgba(13, 148, 136, 0.28), transparent 70%),
+      radial-gradient(700px 300px at 88% 0%, rgba(8, 145, 178, 0.22), transparent 65%),
+      linear-gradient(180deg, #071a33 0%, #04101f 100%);
+  }
+
+  /* ---------- Typography ---------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-700;
+  }
+
+  .h1 {
+    @apply text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl lg:text-4xl;
+  }
+
+  .h2 {
+    @apply text-lg font-bold tracking-tight text-navy-900 sm:text-xl;
+  }
+
+  .h3 {
+    @apply text-sm font-semibold text-navy-900;
+  }
+
+  .muted {
+    @apply text-xs leading-relaxed text-slate-500 sm:text-sm;
+  }
+
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm;
+  }
+
+  .btn-primary {
+    @apply btn bg-navy-800 text-white shadow-sm hover:bg-navy-700 active:scale-[0.99];
+  }
+
+  .btn-accent {
+    @apply btn bg-teal-600 text-white shadow-sm shadow-teal-600/20 hover:bg-teal-500 active:scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 hover:text-navy-800;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-500;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-[11px];
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy-800;
+  }
+
+  /* ---------- Forms ---------- */
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20;
+  }
+
+  .input-icon {
+    @apply pl-10;
+  }
+
+  .select {
+    @apply input cursor-pointer pr-8;
+  }
+
+  .field-error {
+    @apply mt-1 text-[11px] font-medium text-rose-600;
+  }
+
+  /* ---------- Chips & badges ---------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600;
+  }
+
+  .chip-active {
+    @apply border-navy-800 bg-navy-800 text-white;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card;
+  }
+
+  .data-table {
+    @apply w-full min-w-[720px] border-collapse text-left text-sm;
+  }
+
+  .data-table thead th {
+    @apply sticky top-0 z-10 whitespace-nowrap border-b border-slate-200 bg-slate-50/95 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 backdrop-blur;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-slate-100 px-4 py-3 align-middle text-slate-700;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-slate-50/80;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* ---------- Loading ---------- */
+  .skeleton {
+    background: linear-gradient(90deg, #eef2f7 0%, #f8fafc 40%, #eef2f7 80%);
+    background-size: 480px 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  .spinner {
+    @apply h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-navy-800;
+  }
+}
+
+/* ---------- Leaflet (light theme) ---------- */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-family: 'Inter', sans-serif;
+  background: #eef2f7;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 32px -18px rgba(11, 37, 69, 0.45) !important;
+  color: #0b2545 !important;
+}
+
+.leaflet-popup-tip {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  color: #0b2545 !important;
+}
+
+.train-marker-pulse {
+  animation: pulseRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
